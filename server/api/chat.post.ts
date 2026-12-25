@@ -10,7 +10,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai'
 import {
   buildSystemPrompt,
   buildQualificationUpdate,
-  assembleChatReply
+  createReplyStreamer
 } from '../utils/agentPrompt'
 import {
   getGeminiKeySetupError,
@@ -58,13 +58,18 @@ function sendCaptureHandoff(
   })
 }
 
-async function generateAssistantReply(
+const EMPTY_REPLY_FALLBACK =
+  'I can connect you with our engineering team for accurate guidance. What system or project are you working on?'
+
+/** Streams the reply to the visitor as it is generated, via onDelta. */
+async function streamAssistantReply(
   apiKey: string,
   configuredModel: string,
   lastUserMessage: string,
   pageUrl: string | null,
-  messages: ReturnType<typeof validateChatBody>['messages']
-): Promise<string> {
+  messages: ReturnType<typeof validateChatBody>['messages'],
+  onDelta: (text: string) => void
+): Promise<void> {
   const genAI = new GoogleGenerativeAI(apiKey)
   const contents = messages.map((message) => ({
     role: message.role === 'assistant' ? 'model' : 'user',
@@ -75,13 +80,16 @@ async function generateAssistantReply(
 
   let lastError: unknown
   for (const candidate of candidates) {
+    const streamer = createReplyStreamer()
+    const emit = (delta: string) => {
+      if (delta) onDelta(delta)
+    }
     try {
       const model = genAI.getGenerativeModel({
         model: candidate,
         systemInstruction
       })
       const result = await model.generateContentStream({ contents })
-      const chunks: string[] = []
 
       for await (const chunk of result.stream) {
         let text = ''
@@ -90,21 +98,24 @@ async function generateAssistantReply(
         } catch {
           text = ''
         }
-        if (text) chunks.push(text)
+        if (text) emit(streamer.push(text))
       }
 
-      let fullReply = assembleChatReply(chunks)
-
-      if (!fullReply.trim()) {
-        fullReply =
-          'I can connect you with our engineering team for accurate guidance. What system or project are you working on?'
-      }
+      emit(streamer.finish())
+      if (!streamer.sent.trim()) emit(EMPTY_REPLY_FALLBACK)
 
       if (candidate !== resolveGeminiModel(configuredModel)) {
         console.info(`[chat.post] using fallback model: ${candidate}`)
       }
-      return fullReply
+      return
     } catch (err) {
+      // Part of the reply already reached the visitor: keep it rather than
+      // starting over with another model, which would repeat text.
+      if (streamer.sent) {
+        console.error('[chat.post] Gemini stream interrupted:', err)
+        emit(streamer.finish())
+        return
+      }
       lastError = err
       if (!isRetryableGeminiModelError(err)) throw err
       console.warn(
@@ -188,15 +199,10 @@ export default defineEventHandler(async (event) => {
           return
         }
 
-        const fullReply = await generateAssistantReply(
-          apiKey,
-          modelName,
-          lastUserMessage,
-          pageUrl,
-          messages
+        await streamAssistantReply(apiKey, modelName, lastUserMessage, pageUrl, messages, (content) =>
+          send({ type: 'delta', content })
         )
 
-        send({ type: 'delta', content: fullReply })
         send({
           type: 'done',
           action: 'continue',

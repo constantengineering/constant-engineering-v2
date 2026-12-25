@@ -1,6 +1,7 @@
 import { useRuntimeConfig } from 'nuxt/app'
 import { ref, reactive, computed } from 'vue'
 import { buildCaptureHandoffMessage, buildLeadSuccessMessage, buildUnavailableHandoffMessage } from '~/utils/salesContact'
+import { buildLeadTranscript, getLeadErrorMessage } from '~/utils/leadSubmission'
 
 export interface ChatMessage {
   id: string
@@ -398,9 +399,7 @@ export function useEngineeringChat() {
     leadStatus.value = 'idle'
     leadMessage.value = ''
 
-    const transcript = messages.value
-      .map((m) => `${m.role === 'user' ? 'Visitor' : 'Assistant'}: ${m.content}`)
-      .join('\n')
+    const transcript = buildLeadTranscript(messages.value)
 
     const { pageUrl, utm } = collectPageContext()
 
@@ -424,9 +423,9 @@ export function useEngineeringChat() {
       leadStatus.value = 'success'
       leadMessage.value = buildLeadSuccessMessage()
       currentStep.value = 'done'
-    } catch {
+    } catch (err) {
       leadStatus.value = 'error'
-      leadMessage.value = `Could not send your request. Please call ${config.public.supportPhone}.`
+      leadMessage.value = getLeadErrorMessage(err, String(config.public.supportPhone))
     } finally {
       leadSubmitting.value = false
     }

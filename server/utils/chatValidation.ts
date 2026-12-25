@@ -3,7 +3,9 @@
 export const CHAT_LIMITS = {
   maxMessageLength: 2000,
   maxHistoryMessages: 40,
-  maxPageUrlLength: 2000
+  maxPageUrlLength: 2000,
+  /** Max length of each qualification value; leadValidation LIMITS.qualValue matches it. */
+  maxQualificationValueLength: 200
 } as const
 
 const INJECTION_PATTERNS = [
@@ -86,7 +88,7 @@ function validateQualification(value: unknown): ChatQualification {
     if (typeof raw !== 'string') {
       throw new ChatValidationError('Qualification data is invalid.')
     }
-    out[key] = assertSafeText(raw, key, 200)
+    out[key] = assertSafeText(raw, key, CHAT_LIMITS.maxQualificationValueLength)
   }
   return out
 }

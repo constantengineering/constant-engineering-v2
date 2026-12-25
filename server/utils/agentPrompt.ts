@@ -4,6 +4,7 @@ import {
   formatProductDetail,
   retrieveRelevantProducts
 } from './agentKnowledge'
+import { CHAT_LIMITS } from './chatValidation'
 
 export function buildSystemPrompt(userMessage: string, pageUrl: string | null): string {
   const knowledge = formatAgentKnowledgePrompt()
@@ -31,7 +32,7 @@ ${pageUrl ? `\nVISITOR CONTEXT (internal only — do not mention this URL or any
 RESPONSE STYLE:
 - Answer in plain text only (no JSON, no markdown headers, no links).
 - Keep replies to 1–2 short sentences maximum.
-- Ask at most ONE follow-up question in the entire conversation, then stop — a contact form appears for name and phone.
+- Ask at most ONE follow-up question in the entire conversation, then stop — a contact form appears for name, phone and email.
 - Never ask: new project vs maintenance, backup vs prime power, application/facility type, or industrial vs commercial — sales handles that.
 - When the visitor names a product or capacity, acknowledge briefly and stop — do not ask another qualifier.
 - Answer factual product questions using the knowledge base; never send visitors to website pages.
@@ -52,7 +53,8 @@ export function buildQualificationUpdate(
     requestType?: string
     notes?: string
   } = {
-    notes: userMessage
+    // Must fit the qualification limit; the client sends it back on every message.
+    notes: userMessage.slice(0, CHAT_LIMITS.maxQualificationValueLength).trim()
   }
 
   if (!existing.intent) {
@@ -102,4 +104,44 @@ export function sanitizeChatReply(text: string): string {
  */
 export function assembleChatReply(chunks: string[]): string {
   return sanitizeChatReply(chunks.join(''))
+}
+
+/**
+ * Turns streamed model chunks into deltas that can go to the visitor as they arrive.
+ * Each push re-sanitizes everything received so far and sends only text that can no longer
+ * change: everything before the last word, which may still be a partial URL or path.
+ * finish() sends the rest. Together the deltas equal assembleChatReply(chunks).
+ */
+export function createReplyStreamer() {
+  let raw = ''
+  let sent = ''
+
+  function take(clean: string, end: number): string {
+    if (!clean.startsWith(sent) || end <= sent.length) return ''
+    const delta = clean.slice(sent.length, end)
+    sent += delta
+    return delta
+  }
+
+  return {
+    push(chunk: string): string {
+      raw += chunk
+      const clean = sanitizeChatReply(raw)
+      // Stop before the whitespace that precedes the last word.
+      const lastWord = clean.search(/\s+\S*$/)
+      return lastWord === -1 ? '' : take(clean, lastWord)
+    },
+    finish(): string {
+      const clean = sanitizeChatReply(raw)
+      if (!clean.startsWith(sent)) {
+        console.warn('[chat] sanitized reply diverged from streamed text; tail not sent')
+        return ''
+      }
+      return take(clean, clean.length)
+    },
+    /** Text sent so far. */
+    get sent() {
+      return sent
+    }
+  }
 }

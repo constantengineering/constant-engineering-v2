@@ -412,6 +412,7 @@
     "leadFields": [
       "Full Name",
       "Phone Number",
+      "Email Address",
       "Company (optional)"
     ],
     "routes": {
