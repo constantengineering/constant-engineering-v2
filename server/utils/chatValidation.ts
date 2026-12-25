@@ -10,7 +10,9 @@ const INJECTION_PATTERNS = [
   /<script\b/i,
   /javascript:/i,
   /vbscript:/i,
-  /on\w+\s*=/i
+  // Event-handler attributes inside an HTML tag, e.g. <img onerror=...>.
+  // Plain text such as "phone = 0911…" or "condition = 80%" is allowed.
+  /<[a-z][^>]*[\s/]on\w+\s*=/i
 ]
 
 export interface ChatTurn {

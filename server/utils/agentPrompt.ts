@@ -94,3 +94,12 @@ export function sanitizeChatReply(text: string): string {
     .replace(/\s{2,}/g, ' ')
     .trim()
 }
+
+/**
+ * Join streamed model chunks into one reply, then sanitize it once.
+ * Sanitizing per chunk trimmed the spaces at chunk boundaries (merging words)
+ * and missed URLs split across chunks.
+ */
+export function assembleChatReply(chunks: string[]): string {
+  return sanitizeChatReply(chunks.join(''))
+}

@@ -8,13 +8,13 @@
         </div>
         <div class="min-w-0">
           <p class="truncate text-xs font-bold uppercase tracking-[0.09em] text-primary">Constant Project Advisor</p>
-          <p class="truncate text-xs text-slate-500">Online now for project consultation</p>
+          <p class="truncate text-xs text-slate-500">AI assistant · our engineers follow up</p>
         </div>
       </div>
       <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Constant Engineering</p>
-      <h4 class="mt-1 text-base font-bold text-slate-900">Hi, I am here to help with your project</h4>
+      <h4 class="mt-1 text-base font-bold text-slate-900">Hi, I am Constant’s AI assistant</h4>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        Share your electrical, mechanical, or industrial requirements and I will guide you to the right next step.
+        Share your electrical, mechanical, or industrial requirements and I will guide you to the right next step. A member of our team takes it from there.
       </p>
     </div>
   </div>

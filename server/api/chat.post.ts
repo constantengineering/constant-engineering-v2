@@ -10,7 +10,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai'
 import {
   buildSystemPrompt,
   buildQualificationUpdate,
-  sanitizeChatReply
+  assembleChatReply
 } from '../utils/agentPrompt'
 import {
   getGeminiKeySetupError,
@@ -81,7 +81,7 @@ async function generateAssistantReply(
         systemInstruction
       })
       const result = await model.generateContentStream({ contents })
-      let fullReply = ''
+      const chunks: string[] = []
 
       for await (const chunk of result.stream) {
         let text = ''
@@ -90,11 +90,10 @@ async function generateAssistantReply(
         } catch {
           text = ''
         }
-        if (!text) continue
-        const clean = sanitizeChatReply(text)
-        if (!clean) continue
-        fullReply += clean
+        if (text) chunks.push(text)
       }
+
+      let fullReply = assembleChatReply(chunks)
 
       if (!fullReply.trim()) {
         fullReply =

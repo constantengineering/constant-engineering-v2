@@ -64,7 +64,7 @@
               <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.1] sm:leading-[1.05] mb-4 sm:mb-5">
                 <span class="block">{{ activeSlide.headingPrimary }}</span>
                 <span class="block relative mt-1">
-                  <span class="relative z-10">{{ activeSlide.headingHighlight }}</span>
+                  <span class="relative z-10 sm:whitespace-nowrap">{{ activeSlide.headingHighlight }}</span>
                   <span class="absolute -bottom-1 left-0 h-[2px] w-12 sm:w-16 bg-primary/70 rounded-full"></span>
                 </span>
                 <span v-if="activeSlide.headingSuffix" class="block mt-1 text-white/90">
@@ -134,11 +134,11 @@ const carouselSlides = [
   {
     image: '/Hero3.avif',
     alt: 'Diesel Generators powering an industrial facility',
-    label: 'Reliable backup power',
-    headingPrimary: 'Engineered for',
-    headingHighlight: 'Industry',
+    label: 'Electromechanical engineering',
+    headingPrimary: 'Powering Industry.',
+    headingHighlight: 'Engineering Solutions.',
     headingSuffix: '',
-    description: 'Power | Industrial Automation | HVAC | Metal Engineering'
+    description: 'Industrial Power | Automation | Energy | HVAC | Electrical | Metal Engineering'
   },
   {
     image: '/hero-new.jpg',

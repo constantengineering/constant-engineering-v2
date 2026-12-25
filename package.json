@@ -9,7 +9,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "sync:knowledge": "npx jiti scripts/sync-agent-knowledge.ts"
+    "sync:knowledge": "npx jiti scripts/sync-agent-knowledge.ts",
+    "test": "node --import jiti/register --test 'tests/**/*.test.ts'"
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.12.0",

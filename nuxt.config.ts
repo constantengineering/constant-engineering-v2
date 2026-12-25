@@ -52,6 +52,7 @@ export default defineNuxtConfig({
     '/products': { sitemap: { priority: 0.9, changefreq: 'weekly' } },
     '/products/**': { sitemap: { priority: 0.8, changefreq: 'weekly' } },
     '/contact': { sitemap: { priority: 0.8, changefreq: 'monthly' } },
+    '/cookie-policy': { sitemap: { priority: 0.3, changefreq: 'yearly' } },
     '/hero-test': { robots: false, sitemap: false }
   },
   runtimeConfig: {
@@ -60,6 +61,8 @@ export default defineNuxtConfig({
     geminiModel: process.env.GEMINI_MODEL || 'gemini-flash-lite-latest',
     public: {
       googleAnalyticsId,
+      // Same form as the chatbot leads; the contact page posts to it from the browser.
+      formspreeEndpoint: process.env.FORMSPREE_ENDPOINT || '',
       whatsappNumber: process.env.WHATSAPP_NUMBER || '251924909098',
       supportPhone: process.env.SUPPORT_PHONE || '+251 924 909 098'
     }
@@ -72,7 +75,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'CONSTANT ENGINEERING plc',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -91,9 +93,19 @@ export default defineNuxtConfig({
       // Official Google tag. Production only, so local dev does not send hits.
       // gtag('config') records the first page view. Later client-side route
       // changes are sent from plugins/gtag.client.ts.
+      // Consent Mode v2: GA starts with analytics_storage "denied" (no cookies) and is granted
+      // only if the visitor accepted in the cookie banner. The stored key and version must match
+      // composables/useCookieConsent.ts. This script must run before gtag('config').
       script:
         process.env.NODE_ENV === 'production'
           ? [
+              {
+                key: 'gtag-consent-default',
+                type: 'text/javascript',
+                tagPosition: 'head',
+                tagPriority: 'critical',
+                innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var ceAnalytics='denied';try{var ceConsent=JSON.parse(localStorage.getItem('ce-cookie-consent')||'null');if(ceConsent&&ceConsent.v===1&&ceConsent.analytics===true)ceAnalytics='granted';}catch(e){}gtag('consent','default',{analytics_storage:ceAnalytics,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});`
+              },
               {
                 key: 'gtag-src',
                 src: `https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`,

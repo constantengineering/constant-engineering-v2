@@ -1,198 +1,146 @@
 <template>
-  <section id="products" class="py-24 lg:py-16 bg-white scroll-mt-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <!-- Section Header - TaxPal Style -->
-      <div
+  <section id="products" class="py-24 lg:py-28 bg-white scroll-mt-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2
         v-motion
         :initial="{ opacity: 0, y: 10 }"
         :visible="{ opacity: 1, y: 0 }"
-        :delay="50"
-        class="text-center mb-16 lg:mb-24"
+        class="text-center text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-12 lg:mb-16"
       >
-        <p class="text-sm font-semibold text-slate-600 mb-4 uppercase tracking-wider">
-          Products
-        </p>
-        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight tracking-tight">
-          Advanced
-          <span class="relative inline-block text-primary">
-            Engineered Solutions
-            <!-- Technical-style underline (blueprint line) -->
-            <svg
-              class="absolute -bottom-2 left-0 w-full h-2 text-primary/50"
-              viewBox="0 0 200 8"
-              preserveAspectRatio="none"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M2 4 L198 4"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-dasharray="4,2"
-              />
-            </svg>
-          </span>
-        </h2>
-        <p class="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-          Discover our industry-leading electromechanical products, from high-capacity power generators to advanced solar and HVAC systems.
-        </p>
-      </div>
+        Our <span class="text-primary">Solutions</span>
+      </h2>
 
-      <!-- Interactive Product Index - Studio Style -->
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        <!-- Left Column - Visual with Organic Mask -->
-        <div
+      <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
+        <article
+          v-for="(item, index) in solutions"
+          :key="item.name"
           v-motion
-          :initial="{ opacity: 0 }"
-          :visible="{ opacity: 1 }"
-          :delay="100"
-          class="relative"
+          :initial="{ opacity: 0, y: 24 }"
+          :visible="{ opacity: 1, y: 0 }"
+          :delay="(index % 2) * 80"
+          class="group relative flex flex-col overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]"
+          :class="[item.bg, index === solutions.length - 1 && solutions.length % 2 ? 'md:col-span-2 md:flex-row' : '']"
         >
-          <div class="relative w-full aspect-[4/3] overflow-hidden">
-            <!-- Image with Organic Mask Shape -->
-            <Transition
-              mode="out-in"
-              enter-active-class="transition-opacity duration-300 ease-in-out"
-              enter-from-class="opacity-0"
-              enter-to-class="opacity-100"
-              leave-active-class="transition-opacity duration-300 ease-in-out"
-              leave-from-class="opacity-100"
-              leave-to-class="opacity-0"
-            >
-              <div
-                :key="activeProduct.id"
-                class="absolute inset-0"
-              >
-                <img
-                  :src="activeProduct.image"
-                  :alt="activeProduct.name"
-                  class="w-full h-full object-cover"
-                  :style="{
-                    clipPath: 'polygon(0% 0%, 100% 0%, 96% 8%, 100% 18%, 97% 28%, 100% 38%, 98% 48%, 100% 58%, 97% 68%, 100% 78%, 96% 88%, 100% 100%, 0% 100%, 4% 88%, 0% 78%, 3% 68%, 0% 58%, 2% 48%, 0% 38%, 3% 28%, 0% 18%, 4% 8%)',
-                    WebkitClipPath: 'polygon(0% 0%, 100% 0%, 96% 8%, 100% 18%, 97% 28%, 100% 38%, 98% 48%, 100% 58%, 97% 68%, 100% 78%, 96% 88%, 100% 100%, 0% 100%, 4% 88%, 0% 78%, 3% 68%, 0% 58%, 2% 48%, 0% 38%, 3% 28%, 0% 18%, 4% 8%)'
-                  }"
-                />
-              </div>
-            </Transition>
-          </div>
-        </div>
-
-        <!-- Right Column - Interactive List -->
-        <div
-          v-motion
-          :initial="{ opacity: 0 }"
-          :visible="{ opacity: 1 }"
-          :delay="150"
-          class="space-y-0"
-        >
+          <!-- Text -->
           <div
-            v-for="(product, index) in products"
-            :key="product.id"
-            class="group cursor-pointer"
-            @mouseenter="setActiveProduct(product)"
-            @click="setActiveProduct(product)"
+            class="relative z-10 p-7 sm:p-9"
+            :class="index === solutions.length - 1 && solutions.length % 2 ? 'md:w-1/2 md:pb-10' : ''"
           >
-            <!-- Horizontal Divider -->
-            <div
-              v-if="index > 0"
-              class="border-t border-gray-100 mb-6"
-            ></div>
-
-            <!-- Product Item -->
-            <div class="pb-6">
-              <!-- Title -->
-              <h3
-                class="text-2xl sm:text-3xl font-bold mb-3 transition-colors duration-300"
-                :class="activeProduct.id === product.id ? 'text-primary' : 'text-slate-900'"
-              >
-                {{ product.name }}
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-2xl sm:text-[1.75rem] font-bold leading-tight tracking-tight text-slate-900">
+                {{ item.name }}
               </h3>
-
-              <!-- Description (Always visible) -->
-              <p class="text-base text-gray-600 leading-relaxed mb-4">
-                {{ product.description }}
-              </p>
-
-              <!-- Technical Spec Summary (Expands on active) -->
-              <Transition
-                enter-active-class="transition-all duration-200 ease-out"
-                enter-from-class="opacity-0 max-h-0"
-                enter-to-class="opacity-100 max-h-32"
-                leave-active-class="transition-all duration-150 ease-in"
-                leave-from-class="opacity-100 max-h-32"
-                leave-to-class="opacity-0 max-h-0"
+              <NuxtLink
+                :to="`/products/${item.links[0].id}`"
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-medium text-slate-900 backdrop-blur transition-colors hover:bg-white"
+                :aria-label="`Explore ${item.name}`"
               >
-                <div
-                  v-if="activeProduct.id === product.id"
-                  class="overflow-hidden"
-                >
-                  <div class="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
-                    <Icon name="heroicons:chart-bar" class="h-4 w-4" />
-                    <span>{{ product.specs }}</span>
-                  </div>
-                  <NuxtLink
-                    :to="`/products/${product.id}`"
-                    class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all group/link"
-                  >
-                    Explore
-                    <Icon name="heroicons:arrow-right" class="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                  </NuxtLink>
-                </div>
-              </Transition>
+                Explore
+                <Icon name="heroicons:arrow-up-right" class="h-3.5 w-3.5" />
+              </NuxtLink>
+            </div>
+
+            <ul class="mt-5 space-y-1.5 border-l border-slate-900/15 pl-4">
+              <li v-for="point in item.points" :key="point" class="relative text-[15px] leading-snug text-slate-700">
+                <span class="absolute -left-[1.29rem] top-[0.45rem] h-2 w-2 rounded-full border border-slate-900/40" :class="item.bg" aria-hidden="true"></span>
+                {{ point }}
+              </li>
+            </ul>
+
+            <div v-if="item.links.length > 1" class="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <NuxtLink
+                v-for="link in item.links"
+                :key="link.id"
+                :to="`/products/${link.id}`"
+                class="text-sm font-semibold text-slate-900 underline decoration-slate-900/30 underline-offset-4 hover:decoration-slate-900"
+              >
+                {{ link.label }}
+              </NuxtLink>
             </div>
           </div>
-        </div>
+
+          <!-- Photo, set into the bottom-right corner -->
+          <div
+            class="mt-auto pl-7 sm:pl-9"
+            :class="index === solutions.length - 1 && solutions.length % 2 ? 'md:w-1/2 md:pt-9' : ''"
+          >
+            <div class="h-56 sm:h-64 overflow-hidden rounded-tl-[1.5rem] bg-white">
+              <img
+                :src="item.image"
+                :alt="item.name"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-14 flex items-center justify-center gap-5">
+        <span class="h-px w-12 bg-slate-300" aria-hidden="true"></span>
+        <NuxtLink to="/products" class="text-xl sm:text-2xl font-medium text-slate-800 hover:text-primary transition-colors">
+          See all products
+        </NuxtLink>
+        <span class="h-px w-12 bg-slate-300" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
-const products = [
+// Home page solution areas, in the agreed order. Each card links to its product page(s).
+const solutions = [
   {
-    id: 'diesel-generator-systems',
-    name: 'Diesel Generators',
-    description: 'Capacity: 10 KVA – 2000 KVA. Open & Silent Type (Canopy). Prime & Standby Power for Industrial, Commercial & Utility Applications.',
+    name: 'Industrial Power Solutions',
+    bg: 'bg-[#fde4df]',
     image: '/products/diesel-generator.jpg',
-    specs: '10 KVA – 2000 KVA | GUCBIR, TMG, GRUPEL | Perkins & Cummins Engines'
+    points: ['Diesel generators from 10 KVA to 2000 KVA', 'Open and silent (canopy) types', 'Perkins and Cummins engines'],
+    links: [{ id: 'diesel-generator-systems', label: 'Generators' }]
   },
   {
-    id: 'solar-hybrid-energy',
-    name: 'Solar & Hybrid Energy Solutions',
-      description: 'On-grid & Off-grid Solar Systems, Hybrid Systems (Solar + Generator), Inverters & Charge Controllers, Battery Banks (Lead Acid & Lithium-Ion).',
-        image: '/products/solar.jpg',
-      specs: 'On-grid & Off-grid | ANERN | Energy Analysis & System Design'
-  },
-  {
-    id: 'hvac-cooling-systems',
-    name: 'HVAC & Cooling Systems',
-    description: 'Split, Cassette, Ducted & Central AC, VRF/VRV Systems, Data Center & Commercial AC, Chillers & Cooling Towers, Cold Rooms & Refrigeration.',
-    image: '/products/havc.png',
-    specs: 'GREE, MIDEA, TCL | Data Center & Commercial | Ducting & Ventilation'
-  },
-  {
-    id: 'industrial-automation',
-    name: 'Industrial Automation & Control',
-    description: 'PLC & Automation Systems, Control Panel Design & Manufacturing, Motor Control Centers (MCC), Instrumentation & Measurement, Sensors.',
+    name: 'Automation & Control',
+    bg: 'bg-[#e0e9f4]',
     image: '/products/automation.jpg',
-    specs: 'Schneider, Mitsubishi, ABB, Siemens | PLC & MCC | Sensors & Instrumentation'
+    points: ['PLC and automation systems', 'Control panels and motor control centres', 'Schneider, ABB, Siemens, Mitsubishi'],
+    links: [{ id: 'industrial-automation', label: 'Automation' }]
+  },
+  {
+    name: 'Energy & Solar Solutions',
+    bg: 'bg-[#fbefcf]',
+    image: '/products/solar.jpg',
+    points: ['On-grid, off-grid and hybrid systems', 'Inverters and battery banks', 'Energy analysis and system design'],
+    links: [{ id: 'solar-hybrid-energy', label: 'Solar' }]
+  },
+  {
+    name: 'Power Quality & Electrical Distribution',
+    bg: 'bg-[#e9e4f3]',
+    image: '/products/power-quality-protection.png',
+    points: ['UPS systems and voltage stabilisers', 'Surge protection and harmonic filters', 'Cables, breakers, panels and switchgear'],
+    links: [
+      { id: 'power-quality-protection', label: 'Power quality' },
+      { id: 'electrical-distribution', label: 'Electrical distribution' }
+    ]
+  },
+  {
+    name: 'HVAC & Cooling',
+    bg: 'bg-[#dff0ec]',
+    image: '/products/havc.png',
+    points: ['Split, cassette, ducted and VRF systems', 'Chillers, cold rooms and refrigeration', 'Data centre and commercial cooling'],
+    links: [{ id: 'hvac-cooling-systems', label: 'HVAC' }]
+  },
+  {
+    name: 'Pumping Systems',
+    bg: 'bg-[#dcecf7]',
+    image: '/products/pumping-solutions.png',
+    points: ['Submersible, surface and booster pumps', 'Solar-powered pumping', 'Control panels and maintenance'],
+    links: [{ id: 'pumping-solutions', label: 'Pumps' }]
+  },
+  {
+    name: 'Metal Engineering & Fabrication',
+    bg: 'bg-[#efe8df]',
+    image: '/products/metal-engineering.png',
+    points: ['Steel structures and warehouses', 'Fuel and industrial storage tanks', 'Lighting poles and stainless steel work'],
+    links: [{ id: 'metal-engineering', label: 'Fabrication' }]
   }
 ]
-
-// Initialize with first product to avoid null during SSR
-const activeProduct = ref(products[0])
-
-const setActiveProduct = (product) => {
-  activeProduct.value = product
-}
 </script>
-
-<style scoped>
-/* Additional styling for smooth transitions */
-.group:hover h3 {
-  transition: color 0.3s ease;
-}
-</style>

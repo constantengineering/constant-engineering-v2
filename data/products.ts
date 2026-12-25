@@ -380,7 +380,7 @@ export const PRODUCT_CATALOG: ProductCatalogEntry[] = [
     id: 'industrial-automation',
     name: 'Industrial Automation & Control',
     icon: 'heroicons:cpu-chip',
-    image: '/products/electrical-distribution.png',
+    image: '/products/automation.jpg',
     description:
       'Advanced industrial automation solutions including PLC systems, control panels, motor control centers, instrumentation, and sensors.',
     quickSpecs: ['PLC Systems', 'Control Panels', 'MCC & Instrumentation'],
@@ -433,12 +433,12 @@ export const PRODUCT_CATALOG: ProductCatalogEntry[] = [
     }
   },
   {
-    id: 'metal-ENGINEERING',
-    name: 'Metal ENGINEERING & Fabrication',
+    id: 'metal-engineering',
+    name: 'Metal Engineering & Fabrication',
     icon: 'heroicons:wrench-screwdriver',
     image: '/products/metal-engineering.png',
     description:
-      'Precision metal ENGINEERING and fabrication services including steel structures, storage tanks, lighting poles, and stainless steel fabrication.',
+      'Precision metal engineering and fabrication services including steel structures, storage tanks, lighting poles, and stainless steel fabrication.',
     quickSpecs: ['Steel Structures', 'Storage Tanks', 'Stainless Steel'],
     tags: ['Steel Structures', 'Storage Tanks', 'Welding'],
     features: [
@@ -489,7 +489,8 @@ const catalogById = Object.fromEntries(PRODUCT_CATALOG.map((p) => [p.id, p])) as
 >
 
 export function getProductById(id: string): ProductCatalogEntry | null {
-  return catalogById[id] ?? null
+  // Ids are lowercase; accept any case so older links such as /products/metal-ENGINEERING still resolve.
+  return catalogById[id.toLowerCase()] ?? null
 }
 
 export function getProductListings() {

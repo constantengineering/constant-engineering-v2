@@ -427,7 +427,7 @@ const products = [
   },
   {
     id: 'metal-engineering',
-    name: 'Metal ENGINEERING & Fabrication',
+    name: 'Metal Engineering & Fabrication',
     image: '/products/metal-engineering.png',
     description: 'Steel Structures, Fuel & Industrial Storage Tanks, Lighting Poles, Stainless Steel Fabrication, Welding.'
   }

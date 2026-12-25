@@ -88,40 +88,11 @@
       </div>
     </section>
 
-    <!-- CTA Section - Small Gradient -->
-    <section class="px-6 lg:px-12 py-24" style="background: linear-gradient(to bottom, #ffffff 0%, #fef2f2 20%, #fee2e2 40%, #fef2f2 60%, #ffffff 100%);">
-      <div
-        v-motion
-        :initial="{ opacity: 0, y: 20 }"
-        :visible="{ opacity: 1, y: 0 }"
-        :delay="800"
-        class="mx-auto max-w-4xl text-center"
-      >
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-          Need a Custom Solution?
-        </h2>
-        <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
-          Our ENGINEERING team can design and implement solutions tailored to your specific requirements
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <NuxtLink
-            to="/contact"
-            class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
-          >
-            Contact Our Team
-            <Icon name="heroicons:arrow-right" class="ml-2 h-5 w-5" />
-          </NuxtLink>
-          <a
-            href="https://wa.me/251924909098?text=Hello,%20I%20would%20like%20to%20discuss%20a%20custom%20solution"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded-full border-2 border-slate-300 px-8 py-4 text-base font-semibold text-slate-900 hover:border-slate-400 transition-all bg-white"
-          >
-            Quick Chat
-          </a>
-        </div>
-      </div>
-    </section>
+    <CtaSection
+      lead="Need a custom solution?"
+      emphasis="We’ll design it around your site."
+      whatsapp-message="Hello, I would like to discuss a custom solution"
+    />
   </div>
 </template>
 
@@ -129,4 +100,10 @@
 import { getProductListings } from '~/data/products'
 
 const products = getProductListings()
+
+usePageSeo({
+  title: 'Products & Solutions in Addis Ababa',
+  description:
+    'Diesel generators, solar and hybrid energy, power protection, switchgear, HVAC, pumps, industrial automation and metal fabrication from Constant Engineering plc in Ethiopia.'
+})
 </script>

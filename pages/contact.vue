@@ -282,6 +282,12 @@
 <script setup>
 import { ref } from 'vue'
 
+usePageSeo({
+  title: 'Contact Us',
+  description:
+    'Call, email or visit Constant Engineering plc at KKare Building, Mozambique Street, Mexico Area, Addis Ababa. Ask for a quote on generators, solar, HVAC or automation.'
+})
+
 const form = ref({
   name: '',
   email: '',
@@ -300,10 +306,13 @@ const handleSubmit = async () => {
   submitMessage.value = ''
   
   try {
-    console.log('Submitting form to Formspree:', form.value)
-    
+    const formspreeEndpoint = String(useRuntimeConfig().public.formspreeEndpoint || '').trim()
+    if (!formspreeEndpoint) {
+      throw new Error('Contact form is not configured (FORMSPREE_ENDPOINT is empty).')
+    }
+
     // Submit to Formspree
-    const response = await $fetch('https://formspree.io/f/xdaakkok', {
+    const response = await $fetch(formspreeEndpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

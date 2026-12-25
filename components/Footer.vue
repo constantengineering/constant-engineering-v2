@@ -106,7 +106,11 @@
       <div class="border-t border-slate-800 pt-6 sm:pt-8">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
           <p>© CONSTANT ENGINEERING PLC. All Rights Reserved</p>
-          <p>Designed by Simplicity inc.</p>
+          <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <NuxtLink to="/cookie-policy" class="hover:text-white transition-colors">Cookie Policy</NuxtLink>
+            <button type="button" class="hover:text-white transition-colors" @click="openPreferences">Cookie settings</button>
+            <p>Designed by <a href="https://akrivo.systems" target="_blank" rel="noopener" class="hover:text-white transition-colors">akrivo.systems</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -114,4 +118,5 @@
 </template>
 
 <script setup>
+const { openPreferences } = useCookieConsent()
 </script>
