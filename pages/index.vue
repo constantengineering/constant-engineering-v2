@@ -62,7 +62,10 @@
 
     <ClientsSection />
 
-    <CtaSection />
+    <CtaSection
+      lead="Have a project in mind?"
+      emphasis="Let’s power it together."
+    />
   </div>
 </template>
 
@@ -71,6 +74,13 @@ import { onMounted, nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
+
+usePageSeo({
+  title: 'Constant Engineering plc | Electromechanical Engineering in Ethiopia',
+  fullTitle: true,
+  description:
+    'Constant Engineering plc supplies, installs and maintains diesel generators, solar and hybrid systems, HVAC, pumps and industrial automation across Ethiopia. Based in Addis Ababa since 2017.'
+})
 
 const principles = [
   {

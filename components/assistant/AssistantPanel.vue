@@ -27,7 +27,7 @@
           </div>
           <div class="min-w-0 flex-1 leading-tight">
             <h3 class="truncate text-[15px] font-bold text-slate-900">Constant Project Advisor</h3>
-            <p class="truncate text-xs text-slate-500">Live assistant · usually replies in under a minute</p>
+            <p class="truncate text-xs text-slate-500">AI assistant · our engineers follow up</p>
           </div>
           <button
             class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
@@ -133,8 +133,14 @@
               <Icon name="heroicons:paper-airplane" class="h-4 w-4" />
             </button>
           </form>
-          <p class="py-1.5 text-center text-[10px] text-slate-400">
-            Chat with your Constant Project Advisor
+          <p class="pt-2 text-center text-xs text-slate-500">
+            Prefer a person?
+            <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline">WhatsApp us</a>
+            or
+            <a :href="phoneUrl" class="font-semibold text-primary hover:underline">call {{ supportPhone }}</a>
+          </p>
+          <p class="pb-1.5 pt-1 text-center text-[10px] leading-snug text-slate-400">
+            AI answers can be wrong. Your messages are sent to Google Gemini to write replies. Contact details you submit go to our sales team.
           </p>
         </div>
       </div>
@@ -170,7 +176,11 @@ const {
 const draft = ref('')
 const inputFocused = ref(false)
 const scrollEl = ref(null)
-const assistantImage = `${useRuntimeConfig().app.baseURL}assets/assistant/sales-representative.png`
+const config = useRuntimeConfig()
+const assistantImage = `${config.app.baseURL}assets/assistant/sales-representative.png`
+const supportPhone = config.public.supportPhone
+const phoneUrl = `tel:${String(supportPhone).replace(/[^\d+]/g, '')}`
+const whatsappUrl = `https://wa.me/${config.public.whatsappNumber}?text=${encodeURIComponent("Hello, I'd like to talk to someone about a project")}`
 
 function isLastBotInGroup(i) {
   const next = messages.value[i + 1]

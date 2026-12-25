@@ -44,8 +44,7 @@
           <h2 class="text-3xl base:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-tight tracking-tight">
             Founded in
             <span class="relative inline-block text-primary">
-              2017
-              <!-- Technical-style underline -->
+              <!-- Technical-style underline. The year sits right after </svg> so no space appears before the comma. -->
               <svg
                 class="absolute -bottom-2 left-0 w-full h-2 text-primary/50"
                 viewBox="0 0 200 8"
@@ -60,9 +59,7 @@
                   stroke-linecap="round"
                   stroke-dasharray="4,2"
                 />
-              </svg>
-            </span>
-            , leading electromechanical solutions.
+              </svg>2017</span>, leading electromechanical solutions.
           </h2>
         </div>
 
@@ -81,12 +78,12 @@
             </p>
             
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Established with a clear vision to deliver world-class ENGINEERING solutions that power industries and transform communities. 
+              Established with a clear vision to deliver world-class engineering solutions that power industries and transform communities. 
               What started as a small team of passionate engineers has grown into a trusted partner for businesses across Ethiopia and the region.
             </p>
             
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Today, we continue to push boundaries, innovate, and set new standards in the electromechanical ENGINEERING industry. 
+              Today, we continue to push boundaries, innovate, and set new standards in the electromechanical engineering industry. 
               Our commitment to quality, integrity, and customer satisfaction remains unwavering.
             </p>
           </div>
@@ -322,7 +319,7 @@
               
               <!-- Description -->
               <p class="text-lg sm:text-xl text-gray-600 leading-relaxed mb-8">
-                We deliver exceptional ENGINEERING solutions with a commitment to quality, expertise, and customer satisfaction.
+                We deliver exceptional engineering solutions with a commitment to quality, expertise, and customer satisfaction.
               </p>
             </div>
 
@@ -399,7 +396,7 @@
             
             <!-- Description -->
             <p class="text-lg sm:text-xl text-gray-600 leading-relaxed mb-8">
-              We deliver exceptional ENGINEERING solutions with a commitment to quality, expertise, and customer satisfaction.
+              We deliver exceptional engineering solutions with a commitment to quality, expertise, and customer satisfaction.
             </p>
           </div>
 
@@ -455,64 +452,20 @@
       </div>
     </section>
 
-    <!-- CTA Section - With Gradient -->
-    <section class="py-24 lg:py-32 relative overflow-hidden" style="background: linear-gradient(to bottom, #ffffff 0%, #fef2f2 20%, #fee2e2 40%, #fef2f2 60%, #ffffff 100%);">
-      <div
-        v-motion
-        :initial="{ opacity: 0, y: 10 }"
-        :visible="{ opacity: 1, y: 0 }"
-        :delay="400"
-        class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center relative z-10"
-      >
-        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight tracking-tight">
-          Let's Build Your Next
-          <span class="relative inline-block text-primary">
-            Project Together
-            <!-- Technical-style underline -->
-            <svg
-              class="absolute -bottom-2 left-0 w-full h-2 text-primary/50"
-              viewBox="0 0 200 8"
-              preserveAspectRatio="none"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M2 4 L198 4"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-dasharray="4,2"
-              />
-            </svg>
-          </span>
-        </h2>
-        <p class="text-lg sm:text-xl lg:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Whether you're planning a new installation, upgrading existing systems, or seeking reliable ENGINEERING support, our team is ready to help.
-        </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <NuxtLink
-            to="/contact"
-            class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
-          >
-            Contact Us Today
-            <Icon name="heroicons:arrow-right" class="ml-2 h-5 w-5" />
-          </NuxtLink>
-          <a
-            href="https://wa.me/251924909098?text=Hello,%20I%20would%20like%20to%20discuss%20a%20project"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-300 px-8 py-4 text-base font-semibold text-slate-900 hover:border-slate-400 transition-all hover:bg-white/50"
-          >
-            <Icon name="heroicons:chat-bubble-left-right" class="h-5 w-5" />
-            Quick Chat
-          </a>
-        </div>
-      </div>
-    </section>
+    <CtaSection
+      lead="Planning your next project?"
+      emphasis="Our team is ready to help."
+    />
   </div>
 </template>
 
 <script setup>
+usePageSeo({
+  title: 'About Us',
+  description:
+    'Founded in 2017, Constant Engineering plc is an electromechanical engineering company in Addis Ababa. Meet the team behind our generator, solar, HVAC and automation projects.'
+})
+
 const coreValues = [
   {
     title: 'Reliability',
@@ -527,7 +480,7 @@ const coreValues = [
   {
     title: 'Technical Excellence',
     icon: 'heroicons:academic-cap',
-    description: 'We apply cutting-edge ENGINEERING standards, continuously upgrading our skills and embracing innovation to achieve outstanding results.'
+    description: 'We apply cutting-edge engineering standards, continuously upgrading our skills and embracing innovation to achieve outstanding results.'
   }
 ]
 
@@ -540,7 +493,7 @@ const whyChooseUs = [
   {
     title: 'Expertise',
     icon: 'heroicons:user-group',
-    description: 'Our team includes professional engineers specializing in mechanical and electrical ENGINEERING.'
+    description: 'Our team includes professional engineers specializing in mechanical and electrical engineering.'
   },
   {
     title: 'Customization',

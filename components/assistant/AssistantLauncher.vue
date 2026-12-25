@@ -1,5 +1,6 @@
 <template>
-  <div class="fixed bottom-6 right-6 z-[60] flex items-end gap-3">
+  <!-- Phones: a smaller bubble that sits in the corner of MobileContactBar. -->
+  <div class="fixed bottom-[max(0.5rem,env(safe-area-inset-bottom))] right-3 z-[60] flex items-end gap-3 sm:bottom-6 sm:right-6">
     <!-- Rotating teaser bubble (desktop) -->
     <Transition
       enter-active-class="transition-all duration-500 ease-out"
@@ -31,13 +32,13 @@
             <img :src="assistantImage" alt="Assistant" class="h-full w-full object-cover" loading="lazy" />
           </div>
           <div>
-            <p class="text-xs font-bold text-slate-800">Constant Project Advisor</p>
+            <p class="text-xs font-bold text-slate-800">Constant Project Advisor <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">AI</span></p>
             <p class="mt-1 text-sm leading-snug text-slate-600">
               Ask about your project — electrical, mechanical, or industrial.
             </p>
           </div>
         </div>
-        <p class="mt-2 pl-[54px] text-xs font-semibold text-primary">Talk to an expert →</p>
+        <p class="mt-2 pl-[54px] text-xs font-semibold text-primary">Ask our AI assistant →</p>
       </div>
     </Transition>
 
@@ -45,19 +46,19 @@
     <button
       v-show="!isOpen"
       type="button"
-      class="group relative flex h-[88px] w-[88px] items-center justify-center rounded-full bg-gradient-to-br from-primary via-primary to-primary-700 text-white shadow-2xl shadow-primary/50 transition-transform duration-300 hover:scale-105 active:scale-95 animate-eng-float"
-      aria-label="Open Constant Project Advisor"
+      class="group relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-gradient-to-br from-primary via-primary to-primary-700 text-white shadow-2xl shadow-primary/50 transition-transform duration-300 hover:scale-105 active:scale-95 sm:h-[88px] sm:w-[88px] animate-eng-float"
+      aria-label="Open Constant Project Advisor, AI assistant"
       @click="open"
     >
-      <span class="pointer-events-none absolute inset-0 rounded-full bg-primary opacity-60 animate-eng-ping" aria-hidden="true"></span>
-      <span class="pointer-events-none absolute -inset-2 rounded-full border-2 border-primary/40 animate-eng-ping-delayed" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute inset-0 hidden rounded-full bg-primary opacity-60 animate-eng-ping sm:block" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute -inset-2 hidden rounded-full border-2 border-primary/40 animate-eng-ping-delayed sm:block" aria-hidden="true"></span>
       <span class="pointer-events-none absolute inset-1 rounded-full border border-white/35" aria-hidden="true"></span>
-      <span class="relative z-10 h-[72px] w-[72px] overflow-hidden rounded-full ring-[3px] ring-white shadow-xl">
+      <span class="relative z-10 h-11 w-11 overflow-hidden rounded-full ring-2 ring-white shadow-xl sm:h-[72px] sm:w-[72px] sm:ring-[3px]">
         <img :src="assistantImage" alt="Open assistant" class="h-full w-full object-cover" loading="lazy" />
       </span>
-      <span class="absolute right-1 top-1 z-20 flex h-4 w-4">
+      <span class="absolute right-0 top-0 z-20 flex h-3 w-3 sm:right-1 sm:top-1 sm:h-4 sm:w-4">
         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
-        <span class="relative inline-flex h-4 w-4 rounded-full bg-green-500 ring-2 ring-white"></span>
+        <span class="relative inline-flex h-3 w-3 rounded-full bg-green-500 ring-2 ring-white sm:h-4 sm:w-4"></span>
       </span>
     </button>
   </div>
@@ -119,8 +120,11 @@ function openFromTeaser() {
   }
 }
 
-.animate-eng-float {
-  animation: eng-float 3s ease-in-out infinite;
+/* Desktop only: on phones the bubble sits still in the contact bar. */
+@media (min-width: 640px) {
+  .animate-eng-float {
+    animation: eng-float 3s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

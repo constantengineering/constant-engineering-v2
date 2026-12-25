@@ -1,4 +1,4 @@
-import type { ChatTurn, ChatQualification } from './chatValidation'
+import { CHAT_LIMITS, type ChatTurn, type ChatQualification } from './chatValidation'
 import { buildCaptureHandoffMessage, buildUnavailableHandoffMessage } from '../../utils/salesContact'
 import {
   detectProductCategory,
@@ -45,7 +45,9 @@ export function buildCaptureQualification(
   const out: Record<string, string> = {
     requestType: existing.requestType || 'Quotation',
     intent: existing.intent || 'New Engineering Project',
-    notes: conversation.slice(-2000)
+    // Must fit the qualification limit the chat and lead endpoints enforce;
+    // the full conversation is sent with the lead as the transcript.
+    notes: conversation.slice(-CHAT_LIMITS.maxQualificationValueLength).trim()
   }
 
   if (existing.systemType) out.systemType = existing.systemType
@@ -71,7 +73,7 @@ export function buildCaptureQualification(
   }
 
   if (lastUserMessage.trim()) {
-    out.lastAnswer = lastUserMessage.trim().slice(0, 200)
+    out.lastAnswer = lastUserMessage.trim().slice(0, CHAT_LIMITS.maxQualificationValueLength)
   }
 
   return out

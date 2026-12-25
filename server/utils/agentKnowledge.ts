@@ -166,7 +166,7 @@ export const AGENT_BEHAVIOR = {
   ],
   conversionMessage:
     'This looks like a project our engineering team should review directly. We can prepare accurate technical guidance and costing after a quick consultation.',
-  leadFields: ['Full Name', 'Phone Number', 'Company (optional)'],
+  leadFields: ['Full Name', 'Phone Number', 'Email Address', 'Company (optional)'],
   routes: {
     home: '/',
     products: '/products',
@@ -267,7 +267,7 @@ ${PARTNER_BRANDS.join(', ')}
 
 LEAD CAPTURE (chat widget)
 --------------------------
-After at most one brief product question, the visitor fills a contact form (name + phone). Sales follows up within business hours. Do not run multi-step qualification in chat.
+After at most one brief product question, the visitor fills a contact form (name, phone and email; company optional). Sales follows up within business hours. Do not run multi-step qualification in chat.
 
 AGENT RULES
 -----------

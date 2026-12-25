@@ -51,7 +51,7 @@
 
             <div class="flex flex-col sm:flex-row gap-4">
               <a
-                href="https://wa.me/251924909098?text=Hello,%20I%20would%20like%20to%20request%20a%20quote%20for%20{{ encodeURIComponent(product.name) }}"
+                :href="quoteUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white hover:bg-primary/90 transition-all shadow-lg"
@@ -217,40 +217,13 @@
         </div>
       </section>
 
-      <!-- CTA Section - Small Gradient -->
-      <section class="px-4 sm:px-6 lg:px-8 py-16 lg:py-24" style="background: linear-gradient(to bottom, #ffffff 0%, #fef2f2 20%, #fee2e2 40%, #fef2f2 60%, #ffffff 100%);">
-        <div
-          v-motion
-          :initial="{ opacity: 0, y: 20 }"
-          :visible="{ opacity: 1, y: 0 }"
-          :delay="300"
-          class="mx-auto max-w-4xl text-center"
-        >
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            Ready to Get Started?
-          </h2>
-          <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
-            Contact our team to discuss your requirements and get a customized quote for {{ product.name }}
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="https://wa.me/251924909098?text=Hello,%20I%20would%20like%20to%20request%20a%20quote%20for%20{{ encodeURIComponent(product.name) }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
-                >
-                  Get a Quote
-                  <Icon name="heroicons:arrow-right" class="ml-2 h-5 w-5" />
-                </a>
-            <NuxtLink
-              to="/products"
-              class="inline-flex items-center justify-center rounded-full border-2 border-slate-300 px-8 py-4 text-base font-semibold text-slate-900 hover:border-slate-400 transition-all bg-white"
-            >
-              View All Products
-            </NuxtLink>
-          </div>
-        </div>
-      </section>
+      <CtaSection
+        :lead="`Interested in ${product.name}?`"
+        emphasis="Get a quote today."
+        text="Tell us your capacity and site details, and our team will send a quote tailored to you."
+        :primary="{ label: 'Get a quote', href: quoteUrl }"
+        :whatsapp-message="quoteMessage"
+      />
     </div>
 
     <!-- 404 State -->
@@ -277,13 +250,14 @@ const productId = String(route.params.id)
 
 const product = getProductByIdForPage(productId)
 
-useHead({
-  title: product ? `${product.name} - CONSTANT ENGINEERING plc` : 'Product Not Found - CONSTANT ENGINEERING plc',
-  meta: [
-    {
-      name: 'description',
-      content: product ? product.description : 'Product not found'
-    }
-  ]
-})
+const config = useRuntimeConfig()
+// Kept free of nested template literals: they hide the following code from Nuxt's auto-import scan.
+const quoteMessage = product ? 'Hello, I would like to request a quote for ' + product.name : ''
+const quoteUrl = product ? `https://wa.me/${config.public.whatsappNumber}?text=${encodeURIComponent(quoteMessage)}` : ''
+
+usePageSeo(
+  product
+    ? { title: `${product.name} in Addis Ababa`, description: product.description, image: product.image, canonicalPath: `/products/${product.id}` }
+    : { title: 'Product Not Found', description: 'The product you are looking for does not exist.', noindex: true }
+)
 </script>
